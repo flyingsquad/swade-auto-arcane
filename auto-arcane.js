@@ -617,8 +617,11 @@ export class SWADEAutoArcane {
 }
 
 Hooks.on("createItem", async (item, action, id) => {
-	if (id != game.user.id || !item.parent || action.isItemGrant)
+	if (id != game.user.id || !item.parent)
 		return;
+	if (action.isItemGrant)
+		if (item.type != 'power')
+			return;
 	
 	await game.SWADEAutoArcane.itemCreated(item, action, id);
 });
