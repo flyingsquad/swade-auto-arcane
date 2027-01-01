@@ -237,12 +237,13 @@ export class SWADEAutoArcane {
 			// Look in the arcane background description.
 			let desc = arcbg.system.description.replaceAll(/\<\/p\>/g, "\n");
 			desc = arcbg.system.description.replaceAll(/\<[^>]*\>/g, '');
-			let m = desc.match(/Arcane Skill:[^A-Za-z]*([A-Za-z]+)/);
+			let m = desc.match(/Arcane Skill:[^A-Za-z]*([A-Za-z ]+)/);
 			if (m) {
-				if (actor.items.find(it => it.name == m[1]))
-					trait = m[1];
-				else if (m[1] == 'Spirit' || m[1] == 'Smarts')
-					trait = m[1];
+				const t = m[1].trim();
+				if (actor.items.find(it => it.name == t))
+					trait = t;
+				else if (t == 'Spirit' || m[1] == 'Smarts')
+					trait = t;
 			}			
 		}
 		if (!trait) {
